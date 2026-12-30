@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healer's Heaven | Massage & Wellness</title>
+<meta name="description" content="Discover Healer's Heaven, a massage therapy business at 15 Feldt Street, Flying Fish Point, Queensland. Contact us for enquiries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --green:#405b4b;
+ --deep:#263e32;
+ --sage:#9cab91;
+ --cream:#f8f5ed;
+ --ivory:#fffdf8;
+ --gold:#c4a474;
+ --text:#34443a;
+ --muted:#788078;
+ --border:#e7e5d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.container{width:min(1160px,90%);margin:auto}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 25px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;transition:.25s;border-radius:3px}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:var(--gold);color:#26352c;transform:translateY(-2px)}
+.btn-outline{border:1px solid white;color:white}
+.btn-outline:hover{background:white;color:var(--green)}
+header{height:82px;background:var(--ivory);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--border)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:25px;color:var(--deep);font-weight:700;line-height:1.05}
+.logo span{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{display:none;border:0;background:none;color:var(--deep);font-size:27px;cursor:pointer}
+.hero{min-height:700px;display:flex;align-items:center;color:white;position:relative;background:linear-gradient(90deg,rgba(24,47,35,.83),rgba(24,47,35,.23)),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-content{max-width:690px;padding:110px 0}
+.hero .eyebrow{color:#d5dfc9}
+.hero h1{font-size:clamp(50px,7vw,83px);margin:22px 0}
+.hero h1 span{color:#d9c49b}
+.hero p{font-size:16px;max-width:540px;color:#f1f3eb;margin-bottom:30px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.hero-note{margin-top:42px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e2e7dc}
+.section{padding:90px 0}
+.heading{text-align:center;max-width:680px;margin:0 auto 45px}
+.heading h2{font-size:clamp(34px,4vw,48px);margin:13px 0}
+.heading p{color:var(--muted)}
+.intro{background:var(--ivory)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-image{height:510px;position:relative;margin-right:20px}
+.intro-image img{border-radius:3px}
+.intro-image .overlap{position:absolute;right:-22px;bottom:-22px;width:44%;height:210px;border:8px solid var(--ivory)}
+.intro-copy h2{font-size:clamp(36px,4vw,49px);margin:14px 0 22px}
+.intro-copy p{color:var(--muted);margin-bottom:17px}
+.intro-copy .btn{margin-top:12px}
+.values{background:var(--deep);color:white;padding:48px 0}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.value-icon{font-size:29px;color:#d9c49b;margin-bottom:12px}
+.values-grid h3{font-size:21px;margin-bottom:8px}
+.values-grid p{font-size:13px;color:#d2dbd0}
+.services{background:#f0eee5}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{background:var(--ivory);border:1px solid var(--border);padding:30px;min-height:210px;transition:.25s}
+.service-card:hover{transform:translateY(-4px);border-color:var(--sage);box-shadow:0 10px 25px #263e3210}
+.service-icon{font-size:27px;color:var(--green);margin-bottom:15px}
+.service-card h3{font-size:23px;margin-bottom:10px}
+.service-card p{font-size:13px;color:var(--muted)}
+.service-note{text-align:center;font-size:11px;color:var(--muted);margin-top:25px}
+.gallery-section{background:var(--ivory)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:205px;gap:12px}
+.gallery-grid figure{position:relative;overflow:hidden;background:#e2e2d9;border-radius:3px}
+.gallery-grid figure:first-child,.gallery-grid figure:nth-child(7){grid-row:span 2}
+.gallery-grid figure:nth-child(4){grid-column:span 2}
+.gallery-grid img{transition:transform .6s}
+.gallery-grid figure:hover img{transform:scale(1.07)}
+.gallery-grid figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 14px 13px;background:linear-gradient(transparent,rgba(25,45,32,.75));color:white;font-size:12px;font-weight:600}
+.gallery-note{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}
+.experience{background:var(--cream)}
+.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.experience-image{height:480px}
+.experience-image img{border-radius:3px}
+.experience-copy h2{font-size:clamp(35px,4vw,47px);margin:14px 0 20px}
+.experience-copy p{color:var(--muted);margin-bottom:17px}
+.experience-list{list-style:none;margin:20px 0}
+.experience-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.experience-list li:before{content:"✦";color:var(--gold);margin-right:12px}
+.quote{background:#e8e8dc;text-align:center;padding:75px 20px}
+.quote blockquote{font-family:'Playfair Display',serif;font-size:clamp(25px,4vw,38px);max-width:780px;margin:18px auto;color:var(--deep)}
+.quote p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.contact{background:var(--ivory)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.contact-card{background:var(--cream);padding:35px;border:1px solid var(--border)}
+.contact-card h3{font-size:27px;margin-bottom:20px}
+.contact-line{padding:14px 0;border-bottom:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}
+.contact-line strong{display:block;color:var(--green);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.contact-line a:hover{color:var(--gold)}
+.map{width:100%;min-height:390px;border:0}
+.promo{background:#283e32;color:white;padding:78px 0}
+.promo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.promo .eyebrow{color:#d9c49b}
+.promo h2{font-size:clamp(35px,4vw,48px);margin:13px 0}
+.promo h3{font-size:23px;margin-bottom:17px}
+.promo p{color:#d2ddd3}
+.promo-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.promo-buttons .btn{font-size:10px;padding:13px 15px}
+.price-panel{border-left:1px solid #68796a;padding-left:35px}
+.price{font-family:'Playfair Display',serif;font-size:44px;color:#e2c79c}
+.price-panel ul{list-style:none;padding:15px 0 20px;font-size:13px;color:#e1e8df}
+.price-panel li{padding:5px 0}
+.price-panel li:before{content:"✓";color:#d9c49b;margin-right:9px}
+footer{background:#1c3025;color:white;padding:45px 0 20px}
+.footer-main{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:30px}
+.footer-main h3{font-size:27px}
+.footer-main p{font-size:13px;color:#b9c9bc;margin-top:8px}
+.footer-bottom{border-top:1px solid #405647;text-align:center;padding-top:22px;color:#b9c9bc;font-size:12px}
+.footer-bottom a{color:#e2c79c}
+.whatsapp{position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:#21965c;color:white;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:40;box-shadow:0 5px 20px #0003}
+.popup{position:fixed;inset:0;background:rgba(20,37,27,.8);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.popup-box{max-width:480px;width:100%;background:var(--ivory);padding:38px;text-align:center;border-top:5px solid var(--gold);color:var(--text)}
+.popup-box h2{font-size:29px;margin:23px 0 12px}
+.popup-box p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.popup-contact{font-size:13px;color:var(--deep);margin-bottom:22px}
+.popup-contact a{font-weight:700;color:var(--green)}
+.popup-box .btn{width:100%;border:0;cursor:pointer}
+@media(max-width:800px){
+ .nav-links{display:none;position:absolute;top:82px;left:0;right:0;background:var(--ivory);padding:25px 5%;flex-direction:column;align-items:flex-start;gap:20px}
+ .nav-links.show{display:flex}.menu-btn{display:block}
+ .hero{min-height:600px}
+ .intro-grid,.experience-grid,.contact-grid,.promo-grid{grid-template-columns:1fr}
+ .intro-image{height:390px;margin-right:20px}
+ .experience-image{height:350px;order:2}
+ .values-grid{grid-template-columns:1fr;gap:26px}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+ .gallery-grid figure:first-child,.gallery-grid figure:nth-child(7){grid-row:span 1}
+ .gallery-grid figure:nth-child(4){grid-column:span 1}
+ .price-panel{border-left:0;border-top:1px solid #68796a;padding:25px 0 0}
+ .footer-main{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+ .section{padding:65px 0}
+ .hero h1{font-size:49px}
+ .service-grid{grid-template-columns:1fr}
+ .gallery-grid{grid-auto-rows:140px;gap:8px}
+ .contact-card{padding:25px}
+ .popup-box{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">Healer's Heaven<span>Massage · Relaxation · Wellbeing</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#services">Discover</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">A moment of calm in a busy world</div>
+   <h1>Relax.<br>Restore.<br><span>Reconnect.</span></h1>
+   <p>Welcome to Healer's Heaven, a massage therapy business in Flying Fish Point, Queensland. Take a moment to slow down and make time for yourself.</p>
+   <div class="hero-buttons">
+    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    <a href="#gallery" class="btn btn-outline">Explore the Space</a>
+   </div>
+   <div class="hero-note">15 Feldt Street · Flying Fish Point · Queensland</div>
+  </div>
+ </div>
+</section>
+
+<section class="section intro" id="about">
+ <div class="container intro-grid">
+  <div class="intro-image">
+   <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85" alt="Peaceful spa and wellness setting">
+   <img class="overlap" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=85" alt="Relaxing massage and wellness inspiration">
+  </div>
+  <div class="intro-copy">
+   <div class="eyebrow">Welcome to Healer's Heaven</div>
+   <h2>Make time for your wellbeing.</h2>
+   <p>In the middle of life's everyday demands, taking a little time to unwind can be a welcome change.</p>
+   <p>Healer's Heaven is a massage therapy business located on Feldt Street in Flying Fish Point, Queensland.</p>
+   <p>Whether you're enquiring about a massage appointment or looking for more information, get in touch directly to discuss your needs.</p>
+   <a href="#contact" class="btn btn-primary">Contact Healer's Heaven</a>
+  </div>
+ </div>
+</section>
+
+<section class="values">
+ <div class="container values-grid">
+  <div>
+   <div class="value-icon">❀</div>
+   <h3>Time to Unwind</h3>
+   <p>Make a little space for relaxation.</p>
+  </div>
+  <div>
+   <div class="value-icon">♡</div>
+   <h3>Personal Wellbeing</h3>
+   <p>Give yourself a moment of attention.</p>
+  </div>
+  <div>
+   <div class="value-icon">✧</div>
+   <h3>Peaceful Moments</h3>
+   <p>Step away from the everyday rush.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section services" id="services">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Discover a little more</div>
+   <h2>Your time to recharge</h2>
+   <p>Explore the different aspects of relaxation and massage wellness.</p>
+  </div>
+  <div class="service-grid">
+   <article class="service-card">
+    <div class="service-icon">✧</div>
+    <h3>Massage Enquiries</h3>
+    <p>Get in touch to discuss your massage appointment requirements.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">❀</div>
+    <h3>Relaxation</h3>
+    <p>Make time to slow down and enjoy a little personal downtime.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">♡</div>
+    <h3>Personal Care</h3>
+    <p>Give yourself the opportunity to focus on your own wellbeing.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">☘</div>
+    <h3>Wellness Inspiration</h3>
+    <p>Discover ideas that encourage a more balanced daily routine.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">☼</div>
+    <h3>Time for Yourself</h3>
+    <p>Make space for a pause and a change of pace.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">✦</div>
+    <h3>Appointment Enquiries</h3>
+    <p>Contact the business directly for service details and availability.</p>
+   </article>
+  </div>
+  <p class="service-note">Please contact Healer's Heaven to confirm available massage treatments, qualifications, pricing and appointment details.</p>
+ </div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">A visual escape</div>
+   <h2>Relaxation in every detail</h2>
+   <p>A collection inspired by massage, spa environments, natural textures and peaceful wellness moments.</p>
+  </div>
+  <div class="gallery-grid">
+   <figure>
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85" alt="Spa relaxation setting" loading="lazy">
+    <figcaption>Peaceful surroundings</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=85" alt="Massage wellness inspiration" loading="lazy">
+    <figcaption>Time to unwind</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=85" alt="Spa massage atmosphere" loading="lazy">
+    <figcaption>Wellness moments</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=85" alt="Natural spa inspired setting" loading="lazy">
+    <figcaption>Relax and recharge</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=700&q=85" alt="Relaxing wellness environment" loading="lazy">
+    <figcaption>A little tranquillity</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=900&q=85" alt="Spa and wellness atmosphere" loading="lazy">
+    <figcaption>Simple pleasures</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=700&q=85" alt="Massage and relaxation inspiration" loading="lazy">
+    <figcaption>Rest and restore</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=85" alt="Peaceful spa interior" loading="lazy">
+    <figcaption>Find your calm</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=85" alt="Wellness lifestyle" loading="lazy">
+    <figcaption>Everyday wellbeing</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=700&q=85" alt="Massage spa inspiration" loading="lazy">
+    <figcaption>Moments of calm</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=85" alt="Mindful relaxation" loading="lazy">
+    <figcaption>Reconnect with yourself</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=700&q=85" alt="Spa wellness details" loading="lazy">
+    <figcaption>Gentle moments</figcaption>
+   </figure>
+  </div>
+  <p class="gallery-note">These are illustrative stock photographs, not verified photographs of Healer's Heaven or its actual treatment rooms.</p>
+ </div>
+</section>
+
+<section class="section experience">
+ <div class="container experience-grid">
+  <div class="experience-image">
+   <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1100&q=85" alt="Spa wellness and relaxation" loading="lazy">
+  </div>
+  <div class="experience-copy">
+   <div class="eyebrow">Your wellbeing matters</div>
+   <h2>Give yourself permission to pause.</h2>
+   <p>We spend so much time looking after responsibilities that it can be easy to forget to make time for ourselves.</p>
+   <p>A little time dedicated to relaxation can become a meaningful part of your personal wellbeing routine.</p>
+   <ul class="experience-list">
+    <li>Make time for a relaxing break</li>
+    <li>Enquire about available massage treatments</li>
+    <li>Discuss your preferences before booking</li>
+    <li>Plan a little time for yourself</li>
+   </ul>
+   <a href="tel:+61478831549" class="btn btn-primary">Call Healer's Heaven</a>
+  </div>
+ </div>
+</section>
+
+<section class="quote">
+ <div class="eyebrow">A gentle reminder</div>
+ <blockquote>“Sometimes the most productive thing you can do is relax.”</blockquote>
+ <p>Relaxation · Balance · Wellbeing</p>
+</section>
+
+<section class="section contact" id="contact">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Let's connect</div>
+   <h2>Visit Healer's Heaven</h2>
+   <p>For massage enquiries and appointment information, get in touch directly.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-card">
+    <h3>Healer's Heaven</h3>
+    <div class="contact-line">
+     <strong>Address</strong>
+     15 Feldt St, Flying Fish Point QLD 4860, Australia
+    </div>
+    <div class="contact-line">
+     <strong>Phone</strong>
+     <a href="tel:+61478831549">0478 831 549</a>
+    </div>
+    <div class="contact-line">
+     <strong>Email</strong>
+     <a href="mailto:jndavey.jnd@gmail.com">jndavey.jnd@gmail.com</a>
+    </div>
+    <div style="margin-top:25px">
+     <a href="https://www.google.com/maps/search/?api=1&query=-17.4918485%2C146.0758334" class="btn btn-primary" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+   </div>
+   <iframe class="map" title="Healer's Heaven location map" src="https://www.google.com/maps?q=-17.4918485,146.0758334&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+ </div>
+</section>
+
+<section class="promo">
+ <div class="container promo-grid">
+  <div>
+   <div class="eyebrow">Give your business a beautiful online presence</div>
+   <h2>LOVE THIS WEBSITE?</h2>
+   <h3>We Can Build A Similar Or Even Better Website For You.</h3>
+   <p>Showcase your business with a professional website and a custom domain like <strong>yourbusiness.com.au</strong>.</p>
+   <div class="promo-buttons">
+    <a class="btn btn-primary" style="background:#c98b5b" href="https://wa.me/61342361236" target="_blank" rel="noopener">BUILD MY WEBSITE</a>
+    <a class="btn btn-outline" href="https://technizen.com.au/pay299" target="_blank" rel="noopener">Get this template</a>
+    <a class="btn btn-outline" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Browse other templates</a>
+   </div>
+  </div>
+  <div class="price-panel">
+   <div class="eyebrow">Affordable website package</div>
+   <div class="price">A$299*</div>
+   <p>Single page website starting price for the first year.</p>
+   <ul>
+    <li>Custom domain and online presence</li>
+    <li>Build brand awareness and credibility</li>
+    <li>24/7 business availability</li>
+    <li>Booking and enquiry management</li>
+    <li>Mobile-friendly website design</li>
+    <li>Improve online visibility</li>
+    <li>Renewal 60% OFF</li>
+   </ul>
+   <p style="font-size:11px">*Starting price. Package terms and inclusions apply.</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="footer-main">
+   <div>
+    <h3>Healer's Heaven</h3>
+    <p>Massage · Relaxation · Wellbeing · Flying Fish Point</p>
+   </div>
+   <a href="#home" class="btn btn-outline">Back to Top ↑</a>
+  </div>
+  <div class="footer-bottom" id="7lbpme">
+
+    This sample website was developed by
+    <a href="https://technizen.in/">Technizen Solutions</a>.
+
+    <br><br>
+
+    Want a website like this for your business?
+    Contact Technizen Solutions.
+
+    <br><br>
+
+    © 2026 Technizen Solutions · Sample Website Concept
+
+  </div>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/61342361236" target="_blank" rel="noopener" aria-label="Contact Technizen Solutions on WhatsApp">✆</a>
+
+<div class="popup" id="techPopup">
+ <div class="popup-box">
+  <div class="logo">Technizen Solutions<span>Website Design & Development</span></div>
+  <h2>Welcome to this website concept!</h2>
+  <p>This sample website concept has been designed and developed by Technizen Solutions. All rights reserved to Technizen Solutions.</p>
+  <div class="popup-contact">
+   Want a website like this for your business?<br>
+   <a href="https://technizen.com.au/promo" target="_blank" rel="noopener">technizen.com.au</a><br>
+   WhatsApp: <a href="https://wa.me/61342361236" target="_blank" rel="noopener">+61 3 4236 1236</a>
+  </div>
+  <button class="btn btn-primary" onclick="closePopup()">Continue to Website</button>
+ </div>
+</div>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+document.querySelectorAll(".nav-links a").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("navLinks").classList.remove("show");
+ });
+});
+function closePopup(){
+ document.getElementById("techPopup").style.display="none";
+}
+document.getElementById("techPopup").addEventListener("click",function(e){
+ if(e.target===this){closePopup();}
+});
+</script>
+</body>
+</html>
